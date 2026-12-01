@@ -1,9 +1,13 @@
 # MEMORY.md — Long-Term Memory
 
 <!-- TEMPLATE. Copy this file to ~/MEMORY.md and replace every <placeholder>.
-     BUDGET (write it here and enforce it):
+     BUDGET (the canonical numbers live in AGENTS.md, Memory conventions —
+     keep them in that one place; shown here once so this template is usable
+     on day one):
        - Whole file: ~20 KB soft limit, 25 KB hard limit.
        - One topic entry: ~600 bytes as a guide, 1,500 bytes maximum.
+         The maximum is a ceiling for exceptions, not a target: a healthy
+         entry is the decision-useful summary plus the pointer.
      RULES:
        - This file is an index: durable facts, preferences, decisions, and
          one short entry per topic that POINTS to its canonical file.
@@ -18,7 +22,9 @@
 
 ## Conversation setup
 
-<!-- The durable choices about how you and your agent talk. -->
+<!-- The durable choices about how you and your agent talk. The canonical
+     detail for name and voice lives in IDENTITY.md and SOUL.md; keep only
+     the one-line summary and the date it was set here. -->
 
 - The agent's conversational name is <name>; it addresses the user as <form of address>; joint work is referred to as <"we" or your choice>. This is a user-chosen conversation setting, maintained until the user changes it.
 - <Language/register choice and the date it was set.>

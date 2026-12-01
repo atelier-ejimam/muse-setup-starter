@@ -52,6 +52,8 @@ Note on scope: this is application-level forwarding through *your own PC*. It is
 ### C. Borrow the PC itself
 With SSH (and, where available, GUI automation on the PC), your Muse can operate apps that only exist on that machine, offload heavy batch compute from the shared VM, and use peripherals (tablets, local GPUs) that the VM will never have. Heavy jobs still need the completion protocol in guide 05.
 
+When both the VM and your PC hold standing instructions, do not concatenate the files. Resolve conflicts in a fixed order: **current request → dated decision → project specification → host-specific procedure → shared defaults.** For cross-machine delegation, pass a compact three-item ticket instead of a file dump: (1) whose approval covers which action, (2) the project and the executing host, (3) the deliverable and who verifies it.
+
 ## Guardrails (non-negotiable)
 
 - **Joining is the human's decision.** Adding any device — including the agent VM — to your tailnet is approved by you, and each new destination address may need its own approval. Never treat a pending approval as a failure or retry around it.
@@ -59,6 +61,7 @@ With SSH (and, where available, GUI automation on the PC), your Muse can operate
 - **Lock the tailnet if your setup supports it** (e.g., device signing / Tailnet Lock): new devices should need a signature from a device you control.
 - **No public exposure as a shortcut.** If a route "works" only after publishing a service to the internet, stop and redesign it inside the tailnet.
 - **Credentials stay in their vaults.** SSH keys and tokens are never pasted into chat, scripts, or this repository.
+- **Clean up after work, on the PC as on the VM.** Windows, terminals, apps, and browser tabs the agent opened for a task get closed when the task ends — a hundred forgotten terminal windows is a real failure mode, measured in a sluggish machine. Close only what the agent itself opened; anything whose origin is unclear stays untouched.
 - **Write the setup down in TOOLS.md** (generalized form): which PC plays this role, which pattern (A/B/C) is in use, how to start/stop any forwarding, and how you verified the exit. Future sessions should not have to rediscover it.
 
 ## Minimal first version

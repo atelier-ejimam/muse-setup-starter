@@ -10,7 +10,7 @@ Goal: your Muse knows who it is, who you are, and how you work together.
 
 - [ ] Create the standing files from the templates in `templates/` (guide 02)
 - [ ] Fill IDENTITY (the agent's name and role) and USER (your name, how to address you, your timezone, your language)
-- [ ] Write three to five working preferences in AGENTS: how to report, what to verify, what to ask about first
+- [ ] Write three to five working preferences in AGENTS: how to report, what to verify, what to ask about first (phrase each as what to do — "do B" — whenever a preferred behavior exists; reserve "do not" for simple prohibitions with no alternative)
 - [ ] Put tone and address in SOUL, in your own words
 - [ ] Leave every unknown field blank
 
@@ -32,7 +32,7 @@ Goal: everything that matters sits where it survives (guide 01).
 
 Goal: memory starts as an index, with a budget, from the beginning (guide 03).
 
-- [ ] Set the core memory budget: about 20 KB soft limit, 25 KB hard limit
+- [ ] Set the core memory budget in AGENTS (field-tested start: about 20 KB soft limit, 25 KB hard limit) — keep the numbers in that one canonical place; other files point to it instead of restating them
 - [ ] Agree the three layers: core memory (durable facts and pointers), per-topic canonical files (detail), daily notes (chronology)
 - [ ] Write the entry rule in AGENTS: core entries stay near 600 bytes; detail moves to the topic file, core keeps the pointer
 - [ ] Set the cadence: a light size check weekly, a full review monthly
@@ -95,7 +95,7 @@ Goal: the workspace shrinks to what earns its place, and week two starts from a 
 - [ ] Delete scratch files, duplicate drafts, and test artifacts from the week — recoverable deletion (trash) first
 - [ ] Measure the core memory file again and compare with the Day 2 baseline
 - [ ] Review your skill candidate list (guide 08) and promote at most two or three
-- [ ] List what surprised you: every surprise becomes a written rule, a template fix, or a candidate skill
+- [ ] List what surprised you, and log the one-off findings in your project or daily notes. Promote an item to a written rule only when it will apply across future projects *and* has a clear source — an external rule, your explicit choice, or a verified technical fact — and record its scope and review condition with it (guide 02). A surprise is data; it is not automatically a law
 - [ ] Choose next week's single improvement theme and write it at the top of your notes
 
 **Done when:** the workspace is smaller than on Day 6, memory is within budget, and week two has a named theme.

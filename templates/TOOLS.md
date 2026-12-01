@@ -4,7 +4,13 @@
      This file is the field notebook for your machines, tools, and connections:
      where things are, which versions, and what quirks were measured — with dates.
      A config file existing is NOT proof of a working connection. Record only
-     what you verified, and how. No credential values ever appear in this file. -->
+     what you verified, and how. No credential values ever appear in this file.
+     HYGIENE: this file is present-tense only — live commands, verified paths,
+     current constraints. Move resolved incident history to daily or project
+     notes. Version-specific workarounds belong in a dated verification note
+     linked from here; keep only the durable principle inline. Every entry
+     carries its observation date and source: a past "verified" date is a
+     snapshot of that day, not proof of the current state. -->
 
 ## Machines and access
 
@@ -48,5 +54,5 @@
 
 ## Standing cautions
 
-- <e.g.: "Do not append configuration blindly to <file>: it is customized, and a wrong edit can break <system>. Read it first.">
+- <e.g.: "Read <file> in full before editing it: it is customized, and lines appended blindly can land inside a conditional block and break <system>. (Scope: edits to <file>)">
 - <e.g.: "After a VM replacement, re-verify every entry in this file before relying on it.">

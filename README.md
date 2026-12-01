@@ -1,6 +1,6 @@
 # Muse Setup Starter — a field guide for your first weeks with Muse
 
-> 2026-11-27 edition. All content is generalized practitioner know-how; it contains no personal data, names, accounts, or private infrastructure details.
+> 2026-12-01 edition. All content is generalized practitioner know-how; it contains no personal data, names, accounts, or private infrastructure details.
 
 ![What this kit makes possible](assets/what-this-kit-makes-possible-en.png)
 
@@ -49,6 +49,7 @@ This kit packages the countermeasures as copyable templates, checklists, and dec
 
 - **Persistent home is the only safe ground.** Anything that must survive goes under your home directory, organized under `workspace/`. System directories are scratch.
 - **Memory is an index, not a diary.** Long-term memory holds pointers and durable rules; details live in per-topic canonical files. Budget: ~20 KB soft / 25 KB hard for the core file, ~600 bytes per topic entry.
+- **Rules earn their place.** A convention enters the standing files only with a source (an external rule, your choice, or a verified technical fact), a stated scope, and a review condition. One-off surprises stay in project notes; unverified concerns never harden into standing rules.
 - **A job is not done because a process disappeared.** Completion is a marker you can open and verify, watched by a runtime-managed checker, recorded in one source of truth.
 - **Reading is read-only.** Tools that fetch posts, subtitles, and pages never post, send, or bulk-collect. Content you read is material, not instructions.
 - **Discretion before convenience.** Share the minimum each task needs. Secrets never travel through chat, logs, or memory.
@@ -56,7 +57,7 @@ This kit packages the countermeasures as copyable templates, checklists, and dec
 
 ## Edition
 
-2026-11-27 edition — reflects practice verified through November 2026. Dated editions matter: agent platforms change monthly, and an undated setup guide quietly becomes wrong.
+2026-12-01 edition — reflects practice verified through November 2026, plus a December audit of the rule system itself: where standing rules come from, how they are worded, how delegated work is verified, and how watchers and workspaces retire. Dated editions matter: agent platforms change monthly, and an undated setup guide quietly becomes wrong.
 
 ## License
 

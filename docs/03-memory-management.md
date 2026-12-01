@@ -32,6 +32,11 @@ Write these numbers at the top of your `MEMORY.md` and treat them as the file's 
 
 At the soft limit, compress before you store anything new. At the hard limit, storing stops until compression happens — because past that size, you are writing into a file whose tail may not be read.
 
+Two clarifications that keep the budget honest:
+
+- **The numbers live in one place.** Keep the budget figures in a single canonical section (the memory conventions in `AGENTS.md`) and point to that section from `MEMORY.md` and other guides instead of restating them. Numbers copied into three files drift into three different budgets.
+- **The per-entry maximum is a ceiling, not a target.** A healthy topic entry is a few lines: the summary a decision needs, plus the pointer. The moment an entry grows paragraphs of status or procedure, that content belongs in the canonical file (see "Status lives in one place") — the 1,500-byte limit exists for rare exceptions, not as room to fill.
+
 ## Working rules
 
 ### Measure before you edit
@@ -62,7 +67,7 @@ A topic's current status is written in its canonical file's status header — an
 
 Two cadences, both cheap:
 
-- **Weekly light check (a few minutes).** Measure the core file. List the entries that crossed 1,500 bytes and anything that ended this week. Report only when something needs action; silence is a valid result.
+- **Weekly light check (a few minutes).** Measure the core file. List the entries that crossed 1,500 bytes and anything that ended this week. Report only when something needs action; silence is a valid result. If your agent works across many parallel conversations (a side chat per topic, for example), run this check daily instead: a decision updated in one conversation and stale in the memory file is exactly the drift this check exists to catch.
 - **Monthly full audit.** Measure per-section sizes, find the longest entries, spot duplicated rules and contradicted decisions, and verify that every pointer in the core still resolves to a real canonical file. Compress and prune with the human's approval; the audit proposes, it does not silently rewrite.
 
 Set both checks up as scheduled jobs (guide 06) with a named owner and a stop condition, so the rhythm survives busy weeks.
@@ -70,6 +75,7 @@ Set both checks up as scheduled jobs (guide 06) with a named owner and a stop co
 ## Signs you are overdue
 
 - Your agent "forgot" a rule you are sure you gave it → check the core's size and where that rule sits in the file.
+- Your agent seems to have "stopped following the rules" in general → inspect the infrastructure before blaming the model: an over-budget core file, a skill that never actually loaded, a stale copy of a file on another machine, or two rules that contradict each other. Apparent model regression is very often a filing problem.
 - Two entries disagree → a decision changed and the old one was never removed.
 - The core grew every week this month → the one-in-one-out balance is not running.
 - A topic entry reads like a report → it is layer-1 content wearing a layer-0 costume. Move it.

@@ -17,7 +17,7 @@ There are six. Each has exactly one job.
 | `IDENTITY.md` | Who the agent presents as | Its name, role, first person, how it addresses you, the service it runs on |
 | `USER.md` | Who you are | Your name and preferred form of address, language, timezone, working preferences, environment |
 | `MEMORY.md` | Long-term memory | Durable facts, preferences, and decisions, plus pointers to where details live. Governed by a byte budget — see guide 03 |
-| `TOOLS.md` | Environment notes | Tool locations and versions, connection quirks, host aliases, measured workarounds for your machines and services |
+| `TOOLS.md` | Environment notes | Tool locations and versions, connection quirks, host aliases, and the current state of your machines and services — present tense only; resolved history moves out (see "Keeping them healthy") |
 
 Templates for all six ship in `templates/`. Copy them into your home directory and fill them in with your Muse.
 
@@ -32,6 +32,26 @@ Each kind of content has exactly one home:
 
 When a note sits in the wrong file, move it. Wrong-file notes are how standing files rot: the rule stops being read because it is buried inside a project log, or a project's detail keeps loading into every unrelated conversation.
 
+## How a rule gets in — the promotion gate
+
+Standing files rot from the entrance, not from neglect: a one-off observation, a single bad experience, or an unverified worry gets written down once and then loads into every conversation forever. Gate the entrance:
+
+- **Classify the source** of every new standing constraint (and every widening of an existing rule's scope): an external requirement, the owner's explicit choice, a verified technical fact, or an unverified concern.
+- **Record three things with the edit**: the source, the scope the rule applies to, and the condition that should trigger a review (a date, an event, a model or tool generation change).
+- **Unverified concerns and one-off observations do not become standing rules.** They stay in the project's files or the daily notes as proposals, where they cost nothing until evidence arrives.
+- **The gate adds no approval step to ordinary work.** Recording the source happens in the same edit as the rule itself; it is bookkeeping, not a permission queue.
+
+## How rules are written
+
+- **Prefer the positive form.** When a desired alternative behavior exists, state what to do ("store secrets in the vault") rather than only what to avoid. Writing the replacement is usually clearer, and it ages better.
+- **Keep the negative form for simple prohibitions** — the cases with no substitute action ("never send this value outside the vault"). Forcing those into positive wording produces mush, not clarity.
+- **Pair boundary rules with the allowed next step.** A rule that fences off an area should say what *is* permitted at the boundary, so the reader is never left guessing.
+- **State the scope.** A convention written for one domain — public writing, a recovery procedure, one project's tooling — applies there. Unscoped rules leak: a tone rule for published posts quietly deforms incident reports, and a constraint written for one emergency becomes everyday law.
+
+## When rules conflict
+
+Files accumulate, machines multiply, and eventually two written rules disagree. Resolve in a fixed order instead of concatenating everything and hoping: **current request → dated decision → project specification → machine-specific procedure → global default.** The newer, narrower, more specific instruction wins over the older, broader one — and the loser gets edited, not left in place to contradict the winner.
+
 ## What never goes in standing files
 
 - **Finished business.** A completed project's details, history, and numbers leave the standing files when the project closes. The durable lesson ("this workflow worked") stays in `AGENTS.md`; the case file lives with the project, and the chronology lives in daily notes.
@@ -42,6 +62,7 @@ When a note sits in the wrong file, move it. Wrong-file notes are how standing f
 ## Keeping them healthy
 
 - **Short beats complete.** These files load into every conversation. A tight, current file outperforms a long, stale one on every turn.
+- **Keep TOOLS.md in the present tense.** It holds live commands, verified paths, and active constraints. Resolved troubleshooting history moves to the daily notes. Version-specific test results and workarounds move to dated verification notes (or the tool's own skill), linked from TOOLS.md, with only the durable principle kept inline. Tag inventory entries with the observation date and where they were measured — an old "verified" stamp is a snapshot of that day, not proof the path still works today.
 - **Prune on a rhythm.** When you finish a project or change a decision, sweep the standing files in the same session: remove what ended, correct what changed, keep what still governs.
 - **Date your entries.** A convention with a date can be judged later ("still true?"). An undated one looks eternal and quietly becomes wrong.
 - **One editor at a time.** Decide who maintains these files — you, your Muse, or both by section — and write that choice into `AGENTS.md` so edits do not collide.

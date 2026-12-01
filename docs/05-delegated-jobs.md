@@ -38,6 +38,8 @@ One place records the job: its ID, where it runs, where the marker will land, wh
 3. **Verify the result itself before reporting.** Open the report. Check the headline numbers against the artifact. A marker that says "done" over an empty output folder is a failed job with good paperwork.
 4. **Tear the watcher down at completion.** Once the outcome is verified and reported, stop the checks. A watcher left running spends resources announcing a settled fact.
 5. **Scope the set to jobs that need it.** Work that returns its result directly to the conversation — subagents, browser tasks, scheduled jobs inside the platform — already delivers completion on its own. The triple is for jobs outside that delivery path: external compute, other machines, third-party services.
+6. **Record three states separately.** In the source of truth, track *process exited*, *artifact present*, and *verification passed* as distinct states — they fail independently. Before reporting, check each acceptance criterion as four fields: target artifact, check performed, result, and the reason for anything left unverified.
+7. **Delegate by capability tier, and resume honestly.** High-cognition work — design, judgment, evaluation — belongs to the top capability tier; exploration, routine steps, and bounded subtasks belong to lower-cost help. Delegation is a means, not a goal: if the handoff costs more than the work, do it directly. Write these rules by tier, never by a fixed model name. And when resuming a delegated session, restate the intended model or tier explicitly — a resume that silently restarts on a platform default is a downgrade nobody chose.
 
 ## Launch checklist
 
@@ -46,6 +48,7 @@ Write these into the job's instructions before it starts:
 - [ ] Job ID and the platform or machine it runs on
 - [ ] Marker path and what the marker must contain
 - [ ] Watcher: mechanism, interval, and which conversation it wakes
+- [ ] Watcher expiry: for a project-scoped watch, its TTL (date or closing condition) and the teardown step in the project's closeout — standing watches are exempt (guide 06)
 - [ ] Source of truth: where the status record lives
 - [ ] Stop condition: what ends the job early, and who may end it
 - [ ] The reporting rule: verify the marker's contents first, then report

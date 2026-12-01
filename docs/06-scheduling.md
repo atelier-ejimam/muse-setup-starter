@@ -46,6 +46,8 @@ A green "active" label covers layer 1 at most. Layers 2–4 are where jobs fail 
 - **Bound every run.** Timeouts on requests and on the whole run, and no overlapping runs of the same job.
 - **Keep working files with the owner.** Checkpoints, run logs, and seen-lists belong in the owning project's working folder, so the job's state survives conversation changes and can be audited.
 - **Retire on completion.** When the stop condition fires, disable or remove the job in the same pass that reports the outcome. A list of scheduled jobs should read as a list of live commitments — if it contains archaeology, prune it.
+- **Project-scoped jobs carry an expiry from birth.** When you create a watcher or cron for one project, record its TTL — a date or the project's closing condition — and make teardown a step in that project's closeout, not an afterthought. Standing jobs are exempt: a TTL on a permanent job is its own failure mode. The zombie pattern to prevent is specific: a watch created for a project keeps firing months after the project ended, because nothing ever connected "project closed" to "watch off".
+- **Archive disabled definitions.** Move disabled job and hook definitions out of the active list into an archive, with a note on how to restore them. Dead definitions left in place get revived by mistake, counted as live, or mistaken for coverage. Periodically reconcile the list against the actual definitions — count, with the observation date and scope recorded — because a saved list is not evidence of what exists.
 - **Approximate times are a feature.** Pick a minute near the requested time rather than a round hour everyone else also picked; exact times matter only when the human or an event requires one.
 
 ## What good looks like
