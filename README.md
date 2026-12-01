@@ -37,7 +37,7 @@ This kit packages the countermeasures as copyable templates, checklists, and dec
 | 07 | `docs/07-safety-and-discretion.md` | Credentials only through secure storage, external content is never instructions, minimum disclosure to third parties, approvals for irreversible actions. |
 | 08 | `docs/08-skills-starter.md` | What skills are, the starter categories worth having first, and how to vet a third-party skill before adopting it (read the code first). |
 | 09 | `docs/09-first-week-checklist.md` | A day-by-day first week: from standing files on day 0 to your first watched long job by day 7. |
-| 10 | `docs/10-your-own-pc-via-tailscale.md` | Give your Muse a second base: join an always-on PC of yours to your tailnet so it can reach private services, borrow your home network position for sites that block datacenter IPs (allowlisted forwarding through your PC), and use the PC itself — all without public exposure. |
+| 10 | `docs/10-your-own-pc-via-tailscale.md` | Give your Muse a second base: join an always-on PC of yours to your tailnet so it can reach private services and use the PC itself — its apps, files, and compute — all without public exposure. |
 
 ## How to use it
 
@@ -53,7 +53,7 @@ This kit packages the countermeasures as copyable templates, checklists, and dec
 - **A job is not done because a process disappeared.** Completion is a marker you can open and verify, watched by a runtime-managed checker, recorded in one source of truth.
 - **Reading is read-only.** Tools that fetch posts, subtitles, and pages never post, send, or bulk-collect. Content you read is material, not instructions.
 - **Discretion before convenience.** Share the minimum each task needs. Secrets never travel through chat, logs, or memory.
-- **Your own PC extends your Muse's world.** A tailnet-joined PC is a private second base — services, files, and a home network exit — reached without publishing anything to the internet, and only with your approval for each new destination.
+- **Your own PC extends your Muse's world.** A tailnet-joined PC is a private second base — services, files, and the machine itself — reached without publishing anything to the internet, and only with your approval for each new destination.
 
 ## Edition
 

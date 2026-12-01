@@ -27,7 +27,7 @@ So the rule is simple: **anything that must survive goes under your home directo
 
 - **Name folders for the topic, not the date.** `~/workspace/tax-2026/` beats `~/workspace/new-stuff-2/`. Future sessions search by topic.
 - **Keep one canonical copy.** When a project has a home repository or a designated folder, that copy is the truth. Review copies and exports are disposable; the canonical copy is the one you maintain.
-- **Version-control your standing files.** A private repository mirroring your standing files (with no secrets in it) gives you history and a way back after a bad edit. If you automate the mirroring, add two safeguards: scan the outgoing diff for credential values and personal data before each push — and make a blocked sync visible, never silent — and compare the managed file list between runs, so a file deleted locally is removed from the mirror deliberately, not left behind as a ghost and not dropped by accident.
+- **Version-control your standing files.** A private repository mirroring your standing files (with no secrets in it) gives you history and a way back after a bad edit. Mirror deliberately: credentials never enter the repository, and a file deleted locally is deleted from the mirror in the same pass — not left behind, not dropped by accident.
 - **Record where things live in TOOLS.md.** A tool you installed in an unusual place is a tool your future self cannot find. One line per tool: what it is, where it is, how you invoke it.
 
 ## After a restart or replacement: verify, do not assume

@@ -67,7 +67,7 @@ A topic's current status is written in its canonical file's status header — an
 
 Two cadences, both cheap:
 
-- **Weekly light check (a few minutes).** Measure the core file. List the entries that crossed 1,500 bytes and anything that ended this week. Report only when something needs action; silence is a valid result. If your agent works across many parallel conversations (a side chat per topic, for example), run this check daily instead: a decision updated in one conversation and stale in the memory file is exactly the drift this check exists to catch.
+- **Weekly light check (a few minutes).** Measure the core file. List the entries that crossed 1,500 bytes and anything that ended this week. Report only when something needs action; silence is a valid result. If your agent works across many parallel conversations, run this check daily instead: a decision updated in one conversation and stale in the memory file is exactly the drift this check exists to catch.
 - **Monthly full audit.** Measure per-section sizes, find the longest entries, spot duplicated rules and contradicted decisions, and verify that every pointer in the core still resolves to a real canonical file. Compress and prune with the human's approval; the audit proposes, it does not silently rewrite.
 
 Set both checks up as scheduled jobs (guide 06) with a named owner and a stop condition, so the rhythm survives busy weeks.

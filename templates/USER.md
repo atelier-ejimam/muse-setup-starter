@@ -32,10 +32,10 @@
 <!-- Decisions that apply across projects. One line each, with dates.
      Project-specific decisions live in the project's own files. -->
 
-- <Example (fictional): "For domestic services, register with the domestic-format name and address; for international platforms, the romanized format. (<YYYY-MM-DD>)">
-- <Example (fictional): "Use a per-site email alias for new registrations so a leak's source can be traced. (<YYYY-MM-DD>)">
+- <Example (fictional): "Default to metric units and 24-hour time in anything written for me. (<YYYY-MM-DD>)">
+- <Example (fictional): "Keep sign-up email separate from my main inbox — a dedicated address or alias for registrations keeps the main inbox clean and makes leaks traceable. (<YYYY-MM-DD>)">
 
 ## Private information pointer
 
-- Detailed personal information (exact address, phone, ID numbers) is kept in: `<path to your designated private file, e.g. ~/workspace/user/personal-info.md>`
+- Detailed personal information (exact address, phone, ID numbers) is kept in: `<path to your designated private file — one file under ~/workspace/ that only you and the agent read>`
 - The agent reads values from that file only when a task needs them, and never copies them into other files, messages, or memory.

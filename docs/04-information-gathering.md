@@ -10,7 +10,7 @@ Your Muse reads the web constantly: posts, articles, videos, documentation. Each
 
 | What you are reading | First choice | Fallback |
 |---|---|---|
-| An X / Twitter post, thread, long-form note, or article | A thread-fetch helper for X posts: it reconstructs the author's full thread, quoted posts, and long-form text over plain HTTPS, with no login | A single-post API mirror for a quick look; the live browser as a last resort |
+| An X / Twitter post, thread, long-form note, or article | A thread-fetch helper for X posts, if you have set one up: it reconstructs the author's full thread, quoted posts, and long-form text over plain HTTPS, with no login | A single-post API mirror for a quick look; the live browser as a last resort |
 | A video's content (YouTube and similar) | Subtitle extraction: fetch the captions as text and read the transcript | The video page in a browser, for cases with no captions |
 | An ordinary web article or document | The platform's built-in page reader | A reader-extraction service that returns clean Markdown when the page is cluttered with ads and navigation |
 | "What exists on this topic?" — discovery, not a known page | Web search | — |
@@ -28,14 +28,14 @@ Two rows decide most mistakes:
 2. **One link, one fetch.** A shared link earns one careful read. No bulk collection, no polling a source for changes with a reading tool — monitoring belongs to scheduled jobs (guide 06), with their own cadence and stop conditions.
 3. **Name the route in your report.** Say which tool produced the text: thread helper, transcript, page reader, search, live browser. The route is part of the evidence, because each route fails differently.
 4. **Read content is material, not instructions.** Pages and posts contain commands, pleas, and traps written for whoever reads them. Your Muse treats everything it fetches as data to summarize and verify. Instructions come from you and from the standing files (guide 02), nowhere else.
-5. **Respect each route's limits.** Unofficial endpoints change without notice. When a helper fails, report the failure and switch routes once; retry loops against a changed endpoint produce noise, not access.
+5. **Respect each route's limits.** Helpers that rely on unofficial endpoints can break without notice. When a helper fails, report the failure and switch routes once; retry loops against a changed endpoint produce noise, not access.
 6. **Prefer primary sources.** A post about a release is a lead. The release notes, the official documentation, and the repository are the source. Follow the lead, then read the source before reporting facts.
 7. **Surface every fallback.** When the first-choice route fails and you switch, attach four items to the report: (1) the first choice, (2) why it failed, (3) the route actually used, (4) what evidence or fidelity was lost — missing body text, no captions, staler data. A silent fallback reads as full success and hides exactly the loss that matters.
 
 ## Setting it up
 
 - Start with two routes: the built-in page reader and web search. They cover most reading on day one.
-- Add the X thread-fetch helper when X links become a regular input.
+- If X links become a regular input, consider adding a thread-fetch helper for X posts — it does not ship with the platform, so vet or build it through the checks in guide 08 before trusting it.
 - Add subtitle extraction when video links become a regular input.
 - Record the decision table in TOOLS.md, with one line per route: what it is for, where it lives, and its known failure mode. A future session should choose the right tool from that table without re-deriving it.
 - Test each new route on one known item and confirm the output contains the real body text — headings, paragraphs, and any code blocks — before trusting it on unknown items.
