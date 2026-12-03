@@ -1,89 +1,40 @@
-# 03. Memory Management — An Index With a Budget, Not a Diary
+# 03. 記憶と話題を分ける
 
-> 要約：長期記憶は「索引＋予算」で運用する。詳細は話題ごとの正本へ、コアは20KB目安・25KB上限に収める。
+メインの会話は全体を見渡す入口にします。話題が重くなったら詳細を話題別に移し、MEMORYには短い要点と参照先を残します。会話そのもののコンテキストを消費し続けなくても、記録から再開できる構成です。
 
-## Why memory bloats
+| 置き場 | 内容 |
+|---|---|
+| MEMORY.md | 継続して役立つ事実・好み・判断、話題への参照 |
+| 案件のSTATUSや追跡項目 | 現在の前提、担当、残作業、次の操作 |
+| 案件の資料・履歴 | 成果物、設計の理由、検証、長い経緯 |
+| 日誌 | 日ごとの出来事。必要なときに検索する |
+| 既存の夢・振り返り | 内省や発想。実際の出来事や本人の約束と区別して扱う |
 
-Long-term memory loads into every conversation, so every byte you store is a byte you pay for on every turn — in cost, in attention, and in accuracy. Three failure modes appear in almost every long-running setup:
+## 話題を分けるタイミング
 
-1. **Bloat.** The core memory file grows until important rules sit buried among stale details, and the agent starts missing instructions that are technically "in there".
-2. **Contradiction.** A finished topic stays written as "in progress", and an old decision sits next to the decision that replaced it. Faced with both, the agent picks one at random.
-3. **Silent overflow.** Past a certain size, the tail of the file stops being read at all — with no warning. The last entries look saved and are effectively invisible.
+別々の成果物や期限を持つ、長い資料が必要になる、独立して再開することが増える、といった時に分けます。短い雑談のたびにファイルやサイドチャットを作る必要はありません。
 
-None of these need better intentions. They need a budget, a structure, and a check rhythm. Experience confirms the pattern: a core file cleaned down once, with no budget in place, can grow back past its pre-cleanup size within days.
+1. 既存の案件を探し、なければ話題の保存先を決める。
+2. 現在の前提、決定、未完了の依頼、参照資料を、その内容を保存してよい案件側へ置く。公開・共同の案件には共有可能な作業情報だけを移し、私的な会話や人物情報は本人の非公開記録へ残す。
+3. 保存先を読み戻してから、MEMORY側の詳細を短い参照へ替える。
+4. サイドチャットには追跡IDと案件の入口を渡す。詳しくは[依頼管理](11-requests-and-side-chats.md)。
 
-## The 3-layer structure
+案件が独立したGitリポジトリを持つなら、その公開範囲に合う作業コンテキストもそこへ置きます。私的な記録へのリンク自体も共有範囲を確認します。全案件の詳しい進捗を別の共通リポジトリへ複写する必要はありません。全体の索引は名前とリンクを持てば足ります。
 
-| Layer | What lives there | Rule |
-|---|---|---|
-| **Layer 0 — Core** (`MEMORY.md`) | Durable facts, preferences, decisions, and one short entry per topic: the point, plus a pointer to its canonical file | Index only. If a paragraph explains *how a topic works*, it belongs in layer 1 |
-| **Layer 1 — Canonical topic files** (one per project or theme, in that project's folder) | The detail: current status, history, decisions, next step. Each file opens with a status header (state, next step, owner, date) | One canonical file per topic. Status lives here, never copied into the core |
-| **Layer 2 — Daily notes** (one file per day) | Chronology: what happened, what was tried, what was said | Append freely. Daily notes are searched on demand; they do not load into every conversation |
+## 容量の目安
 
-The core points; the canonical files explain; the daily notes remember the order things happened in.
+このキットの初期案は、MEMORY全体の見直し目安20,480バイト、整理を優先する目安25,600バイト、話題1件は数行です。これは運用上の目安で、Museの公式な上限や「ここから読まれない」という保証ではありません。実際の読込仕様と使い方に合わせて調整し、採用した値はAGENTSの1か所で管理します。
 
-## The byte budget
+編集前後に `wc -c ~/MEMORY.md` で容量を確認できます。節ごとの長さも見たい場合は、同梱の読み取り専用ツールを使えます。
 
-Write these numbers at the top of your `MEMORY.md` and treat them as the file's constitution:
+```sh
+python3 scripts/check_memory.py ~/MEMORY.md --soft-bytes 20480 --hard-bytes 25600
+```
 
-- **Whole core file: ~20 KB soft limit, 25 KB hard limit.**
-- **One topic entry: ~600 bytes as a guide, 1,500 bytes maximum.**
-- A topic entry is a summary and a pointer. The moment an entry needs its third paragraph, the detail moves to the topic's canonical file and the entry shrinks back to a pointer.
+ツールは本文を書き換えず、件数・容量だけを出します。容量内でも重複や古い前提は整理します。新しい記憶を1件足すために、今も有用な記憶を必ず1件消す、といった運用にはしません。
 
-At the soft limit, compress before you store anything new. At the hard limit, storing stops until compression happens — because past that size, you are writing into a file whose tail may not be read.
+## 点検
 
-Two clarifications that keep the budget honest:
+基本は決定が変わった時や案件を閉じた時に該当箇所を直します。複数の話題が増えたら、週1回などの短い点検を選べます。定期実行は本人が希望した場合に設定し、既存の予定を更新します。
 
-- **The numbers live in one place.** Keep the budget figures in a single canonical section (the memory conventions in `AGENTS.md`) and point to that section from `MEMORY.md` and other guides instead of restating them. Numbers copied into three files drift into three different budgets.
-- **The per-entry maximum is a ceiling, not a target.** A healthy topic entry is a few lines: the summary a decision needs, plus the pointer. The moment an entry grows paragraphs of status or procedure, that content belongs in the canonical file (see "Status lives in one place") — the 1,500-byte limit exists for rare exceptions, not as room to fill.
-
-## Working rules
-
-### Measure before you edit
-Before every edit to the core file, measure it: line count and byte count. Know which side of the budget you are on *before* you write, not after. When you are near the limit, compressing or moving content out comes first; the new entry comes second.
-
-### Balance: one in, one out
-Every time an entry goes in, something comes out: a finished topic is deleted, a stale entry is compressed, or a detailed entry moves to its canonical file. Memory stays flat by accounting, not by occasional heroics.
-
-### Move atomically: canonical first, delete second
-Moving detail out of the core is a two-step transaction, in this order:
-
-1. Write the detail into the topic's canonical file, complete enough to stand alone.
-2. Verify it is there.
-3. Only then delete it from the core, leaving the short pointer entry.
-
-Reversing the order loses information. Skipping step 1 and "just referencing" a file that never received the detail is how pointers end up pointing at nothing.
-
-### Status lives in one place
-A topic's current status is written in its canonical file's status header — and nowhere else. The core entry does not repeat it. Summaries and dashboards are generated from those headers, so a status written twice is a contradiction waiting for a reader.
-
-### Entry discipline
-- Record facts and decisions, each with its date.
-- A plan is not a result. Write plans as plans and results as results; memory that confuses the two manufactures false history.
-- Personal values (addresses, account numbers, amounts) live in a single designated private file, referenced by pointer. The core names the pointer, never the value.
-- When a decision changes, the old entry is removed in the same edit that stores the new one. History belongs in the daily notes and the canonical file.
-
-## The check rhythm
-
-Two cadences, both cheap:
-
-- **Weekly light check (a few minutes).** Measure the core file. List the entries that crossed 1,500 bytes and anything that ended this week. Report only when something needs action; silence is a valid result. If your agent works across many parallel conversations, run this check daily instead: a decision updated in one conversation and stale in the memory file is exactly the drift this check exists to catch.
-- **Monthly full audit.** Measure per-section sizes, find the longest entries, spot duplicated rules and contradicted decisions, and verify that every pointer in the core still resolves to a real canonical file. Compress and prune with the human's approval; the audit proposes, it does not silently rewrite.
-
-Set both checks up as scheduled jobs (guide 06) with a named owner and a stop condition, so the rhythm survives busy weeks.
-
-## Signs you are overdue
-
-- Your agent "forgot" a rule you are sure you gave it → check the core's size and where that rule sits in the file.
-- Your agent seems to have "stopped following the rules" in general → inspect the infrastructure before blaming the model: an over-budget core file, a skill that never actually loaded, a stale copy of a file on another machine, or two rules that contradict each other. Apparent model regression is very often a filing problem.
-- Two entries disagree → a decision changed and the old one was never removed.
-- The core grew every week this month → the one-in-one-out balance is not running.
-- A topic entry reads like a report → it is layer-1 content wearing a layer-0 costume. Move it.
-
-## Checklist
-
-- [ ] Budget (20 KB soft / 25 KB hard, ~600 bytes per entry, 1,500 max) written at the top of `MEMORY.md`
-- [ ] Every active topic has a canonical file with a status header; every core entry points to one
-- [ ] Daily notes exist and the chronology goes there, not into the core
-- [ ] Measure-before-edit and one-in-one-out are written into `AGENTS.md` as conventions
-- [ ] Weekly light check and monthly audit are scheduled, with an owner each
+点検では、前回確認以降の読める範囲から未記録の依頼、前提の食い違い、未受領の引き継ぎ、待ち条件の抜けを探します。読めなかった会話は未確認とし、読んでいないことや完了を推測で確定しません。日次点検はその場の受付と記録の代わりにはなりません。

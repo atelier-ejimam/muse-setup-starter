@@ -1,0 +1,17 @@
+name: Check starter kit
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - name: Test local helpers
+        run: python3 -B -m unittest discover -s tests -v
+      - name: Check docs and public file boundaries
+        run: python3 scripts/check_docs.py

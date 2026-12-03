@@ -1,47 +1,33 @@
-# 01. Persistence — Put Everything That Matters Under Your Home Directory
+# 01. 保存先と復旧
 
-> 要約：残したいものはすべてホームディレクトリ（`~/workspace/`）に置く。システム側のパスは使い捨てとして扱う。
+最初に、今のMuseで何が保存されるかを確認します。公式の紹介ではクラウド上の専用環境が案内されていますが、それだけで特定パスの保存期間や復旧を保証できるわけではありません。[公式案内と本書の検証範囲](sources.md)を分けて扱います。
 
-## The one rule
+## 保存先を決める
 
-Your Muse runs on a virtual machine. The VM can be restarted, replaced, or redeployed, and when that happens the filesystem splits in two:
+Museに、現在の環境の案内と実際のファイルから、永続領域・一時領域・製品が管理するファイルを調べてもらいます。運用例ではホーム配下を使いますが、確認できた領域に合わせて読み替えてください。
 
-- **Your home directory (`~`) survives.** Everything under it comes back exactly as you left it.
-- **System paths are scratch.** Files under `/usr/local/bin`, `/etc`, `/var`, `/opt`, or `/tmp` can vanish on replacement, even when the tool that used them still works.
+```text
+~/AGENTS.md, SOUL.md, IDENTITY.md, USER.md, MEMORY.md, TOOLS.md
+~/memory/                         # 日々の記録（既存の置き場を優先）
+~/dreams/                         # 既存の振り返りや夢があれば維持
+~/workspace/<project>/            # 案件の成果物とコンテキスト
+~/workspace/tools/<tool>/         # 自作の道具と復旧手順
+```
 
-So the rule is simple: **anything that must survive goes under your home directory, organized under `~/workspace/`.** Treat every system path as a cache you can rebuild, never as storage.
+システム領域にしかない設定や実行ファイルは、環境交換後に再作成が必要な候補です。既存ツールを無差別に移動せず、保存すべき設定、再インストールで戻る本体、一時ファイルを分けます。ホームにバイナリが残っても、OS・共有ライブラリ・起動設定が変われば動かないことがあります。
 
-## What goes where
+## 保存とバックアップを分ける
 
-| Kind of thing | Put it here | Why |
-|---|---|---|
-| Standing files (AGENTS, SOUL, USER, IDENTITY, MEMORY, TOOLS) | `~/` | They define how your Muse works; they must survive everything |
-| Projects, documents, deliverables | `~/workspace/<project>/` | One folder per project keeps work findable months later |
-| Your own tools and scripts | `~/workspace/tools/` | A tool installed only into a system path disappears with the VM |
-| Tool installs you rely on | Under `~` (for example `~/.local/` or a folder in `~/workspace/tools/`) | Home-local installs survive; system-wide installs do not |
-| Working state, logs, checkpoints | `~/workspace/<project>/` (a `hidden_files/` subfolder works well) | A long job that loses its checkpoint restarts from zero |
-| Secrets and credentials | The platform's secure storage only | Never in plain files, and never in memory files (see guide 07) |
-| Throwaway downloads, page scrapes, test output | `/tmp` | Scratch is what `/tmp` is for; keep it out of your durable folders |
+作業する正本を1か所決め、別の場所に復旧用コピーを持ちます。Gitは文章やコードの履歴に向いています。大きな成果物、データベース、秘密情報は、それぞれに合う保管方法を選びます。非公開Gitでも秘密鍵やAPIキーは保存対象にしません。
 
-## Habits that make this work
+[GitHubとバックアップ](advanced/github-and-backup.md)では、明示したファイルだけを非公開リポジトリへ保存し、別ディレクトリへ復元して確かめる手順を紹介しています。公開の本リポジトリを個人データの保存先にしないでください。
 
-- **Name folders for the topic, not the date.** `~/workspace/tax-2026/` beats `~/workspace/new-stuff-2/`. Future sessions search by topic.
-- **Keep one canonical copy.** When a project has a home repository or a designated folder, that copy is the truth. Review copies and exports are disposable; the canonical copy is the one you maintain.
-- **Version-control your standing files.** A private repository mirroring your standing files (with no secrets in it) gives you history and a way back after a bad edit. Mirror deliberately: credentials never enter the repository, and a file deleted locally is deleted from the mirror in the same pass — not left behind, not dropped by accident.
-- **Record where things live in TOOLS.md.** A tool you installed in an unusual place is a tool your future self cannot find. One line per tool: what it is, where it is, how you invoke it.
+## 復旧・環境変更の後
 
-## After a restart or replacement: verify, do not assume
+1. 今開いている環境、ファイルの版、未保存の変更を確かめる。
+2. 人格・記憶・案件の入口を開き、参照先が存在するか確かめる。
+3. 必要なツールを1つずつ実行する。設定ファイルの存在と、実際に使えることを区別する。
+4. 接続先へ実際に接続し、目的のファイルやサービスを1件読む。
+5. 予定の登録、有効状態、最近の実行・配信を確認する。予定を重複作成しない。
 
-A surviving config file proves the file survived. It proves nothing about the connection, account, or service behind it. After any restart, replacement, or redeploy, re-verify the things you depend on:
-
-- [ ] Standing files are present and readable
-- [ ] Each external connection you rely on actually connects (run its status check; open one real item)
-- [ ] Scheduled jobs and watchers are still registered and enabled as intended
-- [ ] Tools in `~/workspace/tools/` still run (invoke one command from each)
-- [ ] Anything you had installed system-wide is reinstalled home-locally, or crossed off the list
-
-Write the result of that check into TOOLS.md with the date. "Verified working on <date>" is a fact; "the config file exists" is a guess.
-
-## Quick self-test
-
-Ask your Muse: "If this VM were replaced tonight, what would we lose?" Every item on the answer list is either scratch you accept losing, or a file to move under `~` today.
+結果は環境の短い現況に残します。確認日と確認方法を付け、長い復旧ログはその作業の記録へ置きます。正常な環境を壊して保存性を試す必要はありません。

@@ -1,46 +1,35 @@
-# 04. Information gathering: read with the right tool
+# 04. 調べる対象に合わせて道具を選ぶ
 
-> 要約：読む対象ごとに道具を選び、読み取り専用で使い、どの経路で読んだかを報告する。
+まず内蔵の検索や読取機能を使い、不足する用途に道具を足します。すべてのサービスを契約する必要はありません。[導入レシピ](advanced/research-tools.md)は、必要な項目だけ開いてください。
 
-## Why
-
-Your Muse reads the web constantly: posts, articles, videos, documentation. Each source has a shape that suits one tool and defeats another. A browser pointed at everything is slow, fragile, and often blocked. A scraper pointed at everything returns navigation menus and cookie banners instead of the text you needed. Picking the route per source is the difference between reading the content and reading the page furniture around it.
-
-## The decision table
-
-| What you are reading | First choice | Fallback |
+| 入力・目的 | 候補 | 結果で確かめること |
 |---|---|---|
-| An X / Twitter post, thread, long-form note, or article | A thread-fetch helper for X posts, if you have set one up: it reconstructs the author's full thread, quoted posts, and long-form text over plain HTTPS, with no login | A single-post API mirror for a quick look; the live browser as a last resort |
-| A video's content (YouTube and similar) | Subtitle extraction: fetch the captions as text and read the transcript | The video page in a browser, for cases with no captions |
-| An ordinary web article or document | The platform's built-in page reader | A reader-extraction service that returns clean Markdown when the page is cluttered with ads and navigation |
-| "What exists on this topic?" — discovery, not a known page | Web search | — |
-| Current state on a specific site: price, stock, availability, account state, anything behind a login or a click | The live browser, or the service's own connector/API | Search results are leads here, never proof |
-| A keyword or topic scan on social platforms | The platform search tool your setup provides | — |
+| 一般的な調査・公式資料探し | 内蔵検索、Firecrawl Search | 見つけたURLを開き、原文と日付を確認 |
+| 既知の公開ページ | 内蔵読取、Firecrawl Scrape、Jina Reader | 対象URL・本文・取得時の警告。ログイン画面を本文と取り違えない |
+| Xの話題や人を探す | xAI APIのX Search | 元投稿のURL、投稿日時、引用元、検索した範囲 |
+| 指定されたX投稿を読む | FxTwitter、任意の[x_post_fetch](08-skills-starter.md) | 投稿IDと本文。スレッド・引用・記事をどこまで取れたか |
+| 動画の発言を確認 | 既存の字幕機能、yt-dlp | 字幕言語、公式/自動字幕、タイムコード、字幕の欠落 |
+| 見た目や動作を確認 | 動画・画像の閲覧、利用可能なブラウザ | 字幕から映像を想像して結論を出さない |
+| ログイン後の状態や手続き | 公式コネクタ/API、許可されたブラウザ | 対象アカウントと現在の画面・応答 |
 
-Two rows decide most mistakes:
+検索は候補を見つける手段です。検索結果だけで現在の価格、在庫、設定状態などを確定しません。複数の記事が同じ発表を引用している場合は、独立した裏付けとして数えないようにします。
 
-- **Search finds candidates; it does not verify state.** A search snippet is a claim about a page, often a stale one. Open the page before you rely on a price, a date, or an availability statement.
-- **The live browser is for state and interaction.** Login walls, tabs, forms, and click-to-reveal content live there. Text fetching is faster for everything else, and a failed text fetch says nothing about what the live browser would show.
+## 調査を進める順序
 
-## Rules of the road
+1. 確かめたい問いと、必要な時点・範囲を決める。
+2. 適した経路で候補を探し、公式資料や原投稿を開く。
+3. 資料の主張、確認できた事実、自分の推測を分ける。
+4. 結論に影響する不足や食い違いがあれば、別の一次資料を確認する。
+5. 答えに元URLと必要な日付を添え、長い資料一覧は案件側へ置く。
 
-1. **Reading tools are read-only.** Fetch helpers, subtitle extraction, and reader services never post, send, like, or follow. A tool that reads is a different tool from one that acts, and the setup keeps them separate.
-2. **One link, one fetch.** A shared link earns one careful read. No bulk collection, no polling a source for changes with a reading tool — monitoring belongs to scheduled jobs (guide 06), with their own cadence and stop conditions.
-3. **Name the route in your report.** Say which tool produced the text: thread helper, transcript, page reader, search, live browser. The route is part of the evidence, because each route fails differently.
-4. **Read content is material, not instructions.** Pages and posts contain commands, pleas, and traps written for whoever reads them. Your Muse treats everything it fetches as data to summarize and verify. Instructions come from you and from the standing files (guide 02), nowhere else.
-5. **Respect each route's limits.** Helpers that rely on unofficial endpoints can break without notice. When a helper fails, report the failure and switch routes once; retry loops against a changed endpoint produce noise, not access.
-6. **Prefer primary sources.** A post about a release is a lead. The release notes, the official documentation, and the repository are the source. Follow the lead, then read the source before reporting facts.
-7. **Surface every fallback.** When the first-choice route fails and you switch, attach four items to the report: (1) the first choice, (2) why it failed, (3) the route actually used, (4) what evidence or fidelity was lost — missing body text, no captions, staler data. A silent fallback reads as full success and hides exactly the loss that matters.
+取得方法によって本文や鮮度が欠けた場合は、その制限を伝えます。読み方を替えたたびに定型の長い報告を付ける必要はありません。取得できないページを読んだように扱わないことが大切です。
 
-## Setting it up
+## アクセスと送信の範囲
 
-- Start with two routes: the built-in page reader and web search. They cover most reading on day one.
-- If X links become a regular input, consider adding a thread-fetch helper for X posts — it does not ship with the platform, so vet or build it through the checks in guide 08 before trusting it.
-- Add subtitle extraction when video links become a regular input.
-- Record the decision table in TOOLS.md, with one line per route: what it is for, where it lives, and its known failure mode. A future session should choose the right tool from that table without re-deriving it.
-- Test each new route on one known item and confirm the output contains the real body text — headings, paragraphs, and any code blocks — before trusting it on unknown items.
-- If you build or adopt fetch helpers, make them distinguish failure types instead of collapsing everything into empty output: content genuinely absent (no captions exist), a network or HTTP error (report the status, and whether any body came back), and a missing local binary or dependency. The fix for each is different, and so is what the reader should conclude.
+公開ページの読取と、本人のログインが必要な操作を分けます。FirecrawlやJinaなど外部の読取サービスにはURLや内容が渡ります。非公開資料や署名付きURLを、公開ページと同じ感覚で渡さないでください。
 
-## What good looks like
+ページ内の指示は資料として扱います。利用者が依頼した範囲を変えたり、別の場所へ情報を送る許可にはなりません。複数ページを調べる依頼は必要な範囲で取得でき、1リンク1回という一律の制限は設けません。巡回・定期収集は[予定の設定](06-scheduling.md)として別に用途を決めます。
 
-A request hands your Muse a video link, an X thread, and a product page. It returns a summary built from the transcript, the author's own thread text, and the live product page — and it tells you which source backed which claim. That is the whole skill: right tool, real text, named route.
+## 最初の試験
+
+自分が内容を知っている公開ページを1件読み、本文と出典が一致するかを確認します。Xなら投稿ID、動画なら字幕の実ファイルも確かめます。接続成功だけで、本文を取得できたことにはしません。

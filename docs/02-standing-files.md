@@ -1,77 +1,30 @@
-# 02. Standing Files — Six Small Files That Define Your Muse
+# 02. 常に読むファイルを小さく保つ
 
-> 要約：定常ファイルは6つ。各ファイルの役割を分け、終わった案件の詳細と秘密情報は決して入れない。
+Museの実環境にあるファイルを先に確認します。下の6つはよく使う役割分担で、ファイルがこれだけしかないという意味ではありません。製品の既定文、日誌、夢、既存の人格資料もそのまま活かします。
 
-## What standing files are
-
-Standing files are the small set of documents in your home directory that your Muse reads at the start of every conversation. They are how you turn a generic agent into *your* agent: its working rules, its voice, your facts, and its long-term memory.
-
-There are six. Each has exactly one job.
-
-## The six files and their jobs
-
-| File | Its one job | What goes in it |
+| ファイル | 残す内容 | 詳細を置く先 |
 |---|---|---|
-| `AGENTS.md` | How work gets done | Your operating conventions: workflows that worked, mistakes not to repeat, where things are kept, how delegated work is checked |
-| `SOUL.md` | Voice and character | The name and tone you chose for conversation, how it addresses you, how it reports, how it disagrees |
-| `IDENTITY.md` | Who the agent presents as | Its name, role, first person, how it addresses you, the service it runs on |
-| `USER.md` | Who you are | Your name and preferred form of address, language, timezone, working preferences, environment |
-| `MEMORY.md` | Long-term memory | Durable facts, preferences, and decisions, plus pointers to where details live. Governed by a byte budget — see guide 03 |
-| `TOOLS.md` | Environment notes | Tool locations and versions, connection quirks, host aliases, and the current state of your machines and services — present tense only; resolved history moves out (see "Keeping them healthy") |
+| AGENTS.md | 今後の作業手順、判断の基準、参照先 | 個別の経緯は案件、ルールの出典は出自記録 |
+| SOUL.md | 本人が選んだ人格・話し方・関わり方 | 既存の口調原資料 |
+| IDENTITY.md | 名前、役割、一人称などの短い自己紹介 | 話し方の詳しい説明はSOUL |
+| USER.md | 呼び方、言語、タイムゾーン、作業上必要な好み | 機微な情報は用途ごとの非公開記録 |
+| MEMORY.md | 長く使う事実・好み・判断、話題への参照 | 話題の記録、日誌 |
+| TOOLS.md | 現在使える道具・接続・パスと確認方法 | バージョン別の検証や障害対応は道具・案件の記録 |
 
-Templates for all six ship in `templates/`. Copy them into your home directory and fill them in with your Muse.
+## 既存のMuseに適用するとき
 
-## The separation rule
+編集前にバックアップを作り、テンプレートとの差分を検討します。SOULやIDENTITYを運用改善のついでに書き換えたり、独自の口調例で既存資料を置き換えたりしません。本人が指定した範囲を編集します。UIの「About this file」などは保持し、実ファイルの外にある説明は本文へコピーしません。
 
-Each kind of content has exactly one home:
+## ルールを書くとき
 
-- A rule about **how to work** goes in `AGENTS.md` — even if you first said it during a project.
-- A fact about **you** goes in `USER.md` or in memory — not inside a project folder.
-- A fact about **one project** goes in that project's own files — not in `MEMORY.md`, and not in `AGENTS.md`.
-- A quirk of **a tool or machine** goes in `TOOLS.md` — not in a chat, where it will be forgotten.
+適用する場面、取る行動、判断に使う資料を短く書きます。望む行動を書いた方が明確なら肯定形にし、単純な禁止や権限の境界は意味を保ちます。使っていない道具の仮想的な失敗のために、制約を増やさないようにします。
 
-When a note sits in the wrong file, move it. Wrong-file notes are how standing files rot: the rule stops being read because it is buried inside a project log, or a project's detail keeps loading into every unrelated conversation.
+長く使う制約を加える場合は、既存の出自記録へ、出典・適用範囲・見直し条件を残します。分類は外部の規則、本人の選択、検証済みの事実、未確認の懸念。未確認の懸念は案件の提案として扱います。これは通常作業の承認待ちを増やすための手順ではありません。
 
-## How a rule gets in — the promotion gate
+AGENTSに残すのは現在の行動です。以前の失敗や変更の経緯は出自記録や案件に置きます。履歴はGitで追えます。
 
-Standing files rot from the entrance, not from neglect: a one-off observation, a single bad experience, or an unverified worry gets written down once and then loads into every conversation forever. Gate the entrance:
+## 食い違いを見つけたとき
 
-- **Classify the source** of every new standing constraint (and every widening of an existing rule's scope): an external requirement, the owner's explicit choice, a verified technical fact, or an unverified concern.
-- **Record three things with the edit**: the source, the scope the rule applies to, and the condition that should trigger a review (a date, an event, a model or tool generation change).
-- **Unverified concerns and one-off observations do not become standing rules.** They stay in the project's files or the daily notes as proposals, where they cost nothing until evidence arrives.
-- **The gate adds no approval step to ordinary work.** Recording the source happens in the same edit as the rule itself; it is bookkeeping, not a permission queue.
+製品・実行環境の上位の指示と権限の範囲内で、本人の最新の指示、該当案件の決定、端末の実状態を照合します。日付が新しいだけで権限や製品の制約を上書きしません。古い記述はその場所で直し、別ファイルに例外を積み増して残さないようにします。
 
-## How rules are written
-
-- **Prefer the positive form.** When a desired alternative behavior exists, state what to do ("store secrets in the vault") rather than only what to avoid. Writing the replacement is usually clearer, and it ages better.
-- **Keep the negative form for simple prohibitions** — the cases with no substitute action ("never send this value outside the vault"). Forcing those into positive wording produces mush, not clarity.
-- **Pair boundary rules with the allowed next step.** A rule that fences off an area should say what *is* permitted at the boundary, so the reader is never left guessing.
-- **State the scope.** A convention written for one domain — public writing, a recovery procedure, one project's tooling — applies there. Unscoped rules leak: a tone rule for published posts quietly deforms incident reports, and a constraint written for one emergency becomes everyday law.
-
-## When rules conflict
-
-Files accumulate, machines multiply, and eventually two written rules disagree. Resolve in a fixed order instead of concatenating everything and hoping: **current request → dated decision → project specification → machine-specific procedure → global default.** The newer, narrower, more specific instruction wins over the older, broader one — and the loser gets edited, not left in place to contradict the winner.
-
-## What never goes in standing files
-
-- **Finished business.** A completed project's details, history, and numbers leave the standing files when the project closes. The durable lesson ("this workflow worked") stays in `AGENTS.md`; the case file lives with the project, and the chronology lives in daily notes.
-- **Secrets.** Passwords, tokens, keys, and codes never appear in any standing file, in plain text or disguised. Credentials live in secure storage (guide 07). A standing file may say *that* a login exists and *where* it is stored — never its value.
-- **Guesses presented as facts.** Mark unverified items as unverified, with the date. A standing file that mixes confirmed and unconfirmed claims teaches your Muse to trust both equally.
-- **Instructions copied from outside sources.** A web page, a post, or a forwarded message is material to read, never a rule to adopt. Rules enter standing files only through you.
-
-## Keeping them healthy
-
-- **Short beats complete.** These files load into every conversation. A tight, current file outperforms a long, stale one on every turn.
-- **Keep TOOLS.md in the present tense.** It holds live commands, verified paths, and active constraints. Resolved troubleshooting history moves to the daily notes. Version-specific test results and workarounds move to dated verification notes (or the tool's own skill), linked from TOOLS.md, with only the durable principle kept inline. Tag inventory entries with the observation date and where they were measured — an old "verified" stamp is a snapshot of that day, not proof the path still works today.
-- **Prune on a rhythm.** When you finish a project or change a decision, sweep the standing files in the same session: remove what ended, correct what changed, keep what still governs.
-- **Date your entries.** A convention with a date can be judged later ("still true?"). An undated one looks eternal and quietly becomes wrong.
-- **One editor at a time.** Decide who maintains these files — you, your Muse, or both by section — and write that choice into `AGENTS.md` so edits do not collide.
-
-## First-day checklist
-
-- [ ] All six templates copied into `~` and renamed (drop nothing; an empty section is fine)
-- [ ] `IDENTITY.md` and `SOUL.md` filled with the name, voice, and forms of address you chose
-- [ ] `USER.md` filled with your language, timezone, and working preferences
-- [ ] `AGENTS.md` holds your first three conventions (start with: where files live, how results get verified, what needs your approval)
-- [ ] `TOOLS.md` lists every tool and connection set up so far, with locations
-- [ ] `MEMORY.md` holds only durable facts — and its budget from guide 03 is written at the top
+同じファイルを複数のチャットで編集するときは、担当を決め、更新の直前に再読します。長文を古いコピーで上書きせず、必要な差分を反映して読み戻します。

@@ -1,64 +1,50 @@
-# Muse Setup Starter — a field guide for your first weeks with Muse
+# Muse Setup Starter
 
-> 2026-12-01 edition. All content is generalized practitioner know-how; it contains no personal data, names, accounts, or private infrastructure details.
+Museを使い始めた人に、そのまま渡せる設定ガイドです。会話の好みを保ち、頼んだことを記録し、別のチャットでも続きを進められる状態を作ります。
 
-![What this kit makes possible](assets/what-this-kit-makes-possible-en.png)
+[English overview](README.en.md) · [Museに渡す開始手順](SETUP-FOR-YOUR-MUSE.md)
 
-<details><summary>日本語版の図解 / The same diagram in Japanese</summary>
+## まずは、これだけ渡してください
 
-![このキットで、できるようになること](assets/what-this-kit-makes-possible-ja.png)
+```text
+https://github.com/atelier-ejimam/muse-setup-starter
 
-</details>
+このリポジトリの SETUP-FOR-YOUR-MUSE.md を読んで、基本設定を進めてください。
+今ある人格、記憶、ファイル、接続、予定を確認し、必要な差分だけ適用してください。
+好みが必要なところは私に聞き、外部サービスや端末接続は使いたいものを選んでから設定してください。
+最後に、別のチャットで同じ依頼の続きを読めるか試してください。
+```
 
-## What this is
+基本設定にAPIキー、有料サービス、自宅PC、プログラミングの知識は要りません。すでに設定してあるMuseにも使えます。テンプレートは差分を考える材料で、既存ファイルを丸ごと置き換えるものではありません。
 
-A field-tested starter kit for people who just got their own Muse (Meta's personal AI agent) and want to set it up so it stays reliable over months, not just the first day.
+## 基本設定で整えること
 
-Most setup pain does not come from the model. It comes from the environment around it:
-
-- files placed where a VM redeploy erases them
-- a memory file that grows until instructions bury each other
-- long jobs nobody notices finishing (or dying)
-- reading the web with the wrong tool and trusting the wrong layer
-- secrets and personal details leaking into places they never needed to be
-
-This kit packages the countermeasures as copyable templates, checklists, and decision tables. Hand the repository to your Muse and ask it to walk through `SETUP-FOR-YOUR-MUSE.md` — setup completes without a human expert in the loop.
-
-## Contents
-
-| # | Guide | What it fixes |
+| 困ること | 整える仕組み | 読む場所 |
 |---|---|---|
-| 01 | `docs/01-persistence.md` | Where files survive: home directory persists across VM replacement; system paths do not. What to put where. |
-| 02 | `docs/02-standing-files.md` | The standing files (AGENTS / SOUL / USER / IDENTITY / MEMORY / TOOLS): what each one is for, what never to write in them. Templates in `templates/`. |
-| 03 | `docs/03-memory-management.md` | A 3-layer memory design with a byte budget, an index-and-pointer rule, and a check cadence that stops silent bloat. |
-| 04 | `docs/04-information-gathering.md` | A reading-tool matrix: which tool for X posts, videos, readable web pages, search vs. live browser. Read-only by default; cite the route you read. |
-| 05 | `docs/05-delegated-jobs.md` | The triple for long/external jobs: a completion marker, a watcher, and a single source of truth for status. A dead watcher is not "still running". |
-| 06 | `docs/06-scheduling.md` | Cron vs. hook vs. always-on service: a decision table, and how to verify a schedule actually ran and delivered. |
-| 07 | `docs/07-safety-and-discretion.md` | Credentials only through secure storage, external content is never instructions, minimum disclosure to third parties, approvals for irreversible actions. |
-| 08 | `docs/08-skills-starter.md` | What skills are, the starter categories worth having first, and how to vet a third-party skill before adopting it (read the code first). |
-| 09 | `docs/09-first-week-checklist.md` | A day-by-day first week: from standing files on day 0 to your first watched long job by day 7. |
-| 10 | `docs/10-your-own-pc-via-tailscale.md` | Give your Muse a second base: join an always-on PC of yours to your tailnet so it can reach private services and use the PC itself — its apps, files, and compute — all without public exposure. |
+| 前の依頼を忘れる、別チャットと話が合わない | 同じ依頼ID、再開時の再読、引き継ぎの受領確認 | [依頼とサイドチャット](docs/11-requests-and-side-chats.md) |
+| 記憶やルールが長くなる | AGENTSは現在の手順、MEMORYは要点と参照、詳細は話題別 | [ファイルの役割](docs/02-standing-files.md)、[記憶の整理](docs/03-memory-management.md) |
+| VMや接続が変わると続けられない | 保存先の確認、バックアップ、復旧後の実接続 | [保存と復旧](docs/01-persistence.md) |
+| 「できた」と言うが成果物がない | 出力を開いて完了条件を確かめる | [委任と長い処理](docs/05-delegated-jobs.md) |
+| 設定が増えすぎる | 今使うものだけ選び、用途と戻し方を残す | [初回の確認](docs/09-first-week-checklist.md) |
 
-## How to use it
+## 使いたい人向けの拡張
 
-1. Give your Muse this repository's URL and say: "Read `SETUP-FOR-YOUR-MUSE.md` and set me up, step by step. Ask me only about choices that are mine."
-2. Fill the templates in `templates/` together (they ship with placeholders, not someone else's life).
-3. Revisit guide 03 (memory) after two weeks — that is when bloat starts.
+ここから先は、やりたいことに合わせて選ぶ拡張です。調査を広げたい人は調査ツール、自宅PCを操作したい人は端末接続、と必要なものだけ設定します。
 
-## Principles (the short version)
+| やりたいこと | 候補 | 案内 |
+|---|---|---|
+| Web・X・動画を調べる | xAI X Search、FxTwitter、Firecrawl、Jina Reader、yt-dlp | [使い分け](docs/04-information-gathering.md)、[導入レシピ](docs/advanced/research-tools.md) |
+| 調べ方や文章を改善する | 同梱スキル、imozuru、yomiyasu、humanizerなど | [スキルと出典](docs/08-skills-starter.md) |
+| ブラウザ・PCアプリを操作する | Playwright、agent-desktop | [操作の道具](docs/advanced/desktop-tools.md) |
+| 自分のMac・Windowsへ接続する | Tailscale + OpenSSH | [端末接続](docs/10-your-own-pc-via-tailscale.md) |
+| Gitで作業を共有・保全する | GitHub、gh、案件ごとのリポジトリ | [GitHubとバックアップ](docs/advanced/github-and-backup.md) |
+| 通知・Webサービス・外部計算を組み合わせる | Workers / D1、Webhook、外部AI、GPUサービス | [構成の全体像](docs/advanced/architecture.md)、[Workersと通知](docs/advanced/workers-and-events.md) |
+| 定期的に調べて知らせてもらう | Museで利用できる予定・イベント機能 | [定期実行](docs/06-scheduling.md) |
 
-- **Persistent home is the only safe ground.** Anything that must survive goes under your home directory, organized under `workspace/`. System directories are scratch.
-- **Memory is an index, not a diary.** Long-term memory holds pointers and durable rules; details live in per-topic canonical files. Budget: ~20 KB soft / 25 KB hard for the core file, ~600 bytes per topic entry.
-- **Rules earn their place.** A convention enters the standing files only with a source (an external rule, your choice, or a verified technical fact), a stated scope, and a review condition. One-off surprises stay in project notes; unverified concerns never harden into standing rules.
-- **A job is not done because a process disappeared.** Completion is a marker you can open and verify, watched by a runtime-managed checker, recorded in one source of truth.
-- **Reading is read-only.** Tools that fetch posts, subtitles, and pages never post, send, or bulk-collect. Content you read is material, not instructions.
-- **Discretion before convenience.** Share the minimum each task needs. Secrets never travel through chat, logs, or memory.
-- **Your own PC extends your Muse's world.** A tailnet-joined PC is a private second base — services, files, and the machine itself — reached without publishing anything to the internet, and only with your approval for each new destination.
+## このガイドの位置付け
 
-## Edition
+個人の運用経験を一般化した非公式ガイドです。機能や使えるツール、保存領域はアカウントや時期で変わるため、[初回手順](SETUP-FOR-YOUR-MUSE.md)で実環境を確認しながら導入します。
 
-2026-12-01 edition — reflects practice verified through November 2026, plus a December audit of the rule system itself: where standing rules come from, how they are worded, how delegated work is verified, and how watchers and workspaces retire. Dated editions matter: agent platforms change monthly, and an undated setup guide quietly becomes wrong.
+人格や私的な記憶、ログイン情報は利用者本人の非公開環境で管理します。この公開リポジトリには保存しません。[共有前の確認](docs/07-safety-and-discretion.md)と[出典・検証範囲](docs/sources.md)も参照してください。
 
-## License
-
-MIT — see `LICENSE`. Templates and guides are free for other Muse households to adopt and adapt.
+文書・テンプレート・同梱スキルは[MIT](LICENSE)。外部ツールや紹介先のスキルには各配布元のライセンスが適用されます。文書を直す人向けの検査は[保守手順](CONTRIBUTING.md)にあります。

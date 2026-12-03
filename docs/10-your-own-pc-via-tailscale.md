@@ -1,54 +1,125 @@
-# 10. Your own PC as your Muse's second base (via Tailscale)
+# 10. 自分のPCへ接続する — Tailscale + SSH
 
-## Why
+PC上のファイル、開発ツール、アプリをMuseから使いたい人向けです。基本設定には不要です。端末は常時起動でなくても使えますが、スリープ・電源断・ログアウトなどで作業が止まる条件を確認します。
 
-A Muse runs in a cloud VM. That is safe and always on, but it has two structural limits:
+Tailscaleは端末同士の私設ネットワーク、SSHはその上でコマンドやファイルを扱う入口です。**Tailnetへの参加と、SSHのログイン成功は別の設定です。** GUIの操作権限も別途必要です。
 
-1. **Its network position is a datacenter.** Some sites block or heavily challenge datacenter IPs, and home-only or LAN-only services are simply not there.
-2. **Its world is the VM.** Your real files, apps, and devices live on your own PC.
+## 1. 接続する範囲を選ぶ
 
-Joining both the VM and an always-on PC of yours to your private tailnet (Tailscale, or a self-hosted equivalent) gives your Muse a second base — your PC — without exposing anything to the public internet.
+本人が使いたい端末と操作を決めます。最初はMuseの実行環境から個人PCの1アカウントへ、SSHだけを許可する構成で十分です。ルーターのポート開放、公開IPへのSSH、サブネットルーターやexit nodeは、この用途の必須条件ではありません。
 
-## First, try the second cloud-browser environment
+現在のMuseにVPN参加の正式な設定があれば、その入口を優先します。対応していない実行環境に、別クライアントや常駐サービスを無断で重ねないでください。[Tailscaleの公式配布](https://tailscale.com/download)から対象OS用を選び、本人が同じtailnetへ参加させます。
 
-Before building anything, check whether your agent platform offers more than one cloud-browser environment — and measure each one's egress yourself instead of trusting posts about it (values differ by account and region):
+管理画面で対象端末を照合し、[アクセス制御](https://tailscale.com/docs/features/access-control/grants/grants-explained)を送信元、宛先、TCP 22など必要なポートに絞ります。既存の広い許可があると、狭い許可を追加しても全体は狭まりません。既存の管理経路を保って、実効的な許可を確認します。
 
-- Environments can differ in network position: one may exit through a hosting provider's network, another through an ISP-type network that risk checks treat more kindly. Which one is which is an empirical question for your account — measure it, don't assume it.
-- Practical rule: when a site blocks or challenges the cloud browser, **start the task in the environment whose egress you measured as cleaner**. When it works in either, prefer whichever you verified. Always state the environment explicitly when you delegate a browser task; "the cloud browser" is ambiguous.
-- Limits: egress addresses rotate, and an ISP-type exit is not a guarantee against fingerprinting or account-level checks. Verify per site, per flow.
-- **A clean IP is not a master key.** Some sites challenge every cloud-browser environment at page load — there, the block is not explained by egress IP alone (browser or automation fingerprinting is the likely other factor). Scope the claim honestly: a cleaner exit helps sites that gate on IP reputation; it does not promise access to sites that also fingerprint the browser. Your own PC with a real browser (pattern C) remains the route for those.
-- **Sessions are per-environment.** Signed-in state is NOT shared between environments: a dashboard that opens signed-in in one may show a sign-in page in the other. Treat each environment as a separate browser profile — sign in inside the environment you plan to work in, and check signed-in state before assuming a task can continue there.
+Tailnetの規則は、LANや直接のインターネット接続には適用されません。OSのSSHは別の経路でも待ち受けるため、端末のファイアウォールも確認します。ルーターのポート転送がなくても、IPv6などで外から到達できる場合があります。
 
-If the second environment is enough, you may not need your PC for reachability at all. Your own PC remains the stronger, fully-yours option — and the only one that also gives patterns A and C.
+## 2. PCのSSHを用意する
 
-## What it unlocks (verified patterns)
+標準的にはOSのOpenSSHをTailscaleの経路上で使います。[Tailscale SSH](https://tailscale.com/docs/features/tailscale-ssh)という別機能のサーバーは、Linuxと所定のmacOS CLI版が対象です。通常のmacOS GUI版やWindowsでも、OSのOpenSSHなら別の手順で利用できます。両方式を混ぜず、どちらが22番ポートを担当するか決めます。
 
-### A. Reach private services, privately
-Run services on your PC — a file share, a local server, a home MCP server, a NAS UI — and let your Muse reach them over the tailnet only. Nothing is published; there is no public URL to leak or scan.
+### Mac
 
-Practical notes:
-- Reachability is per TCP service. "The machine is on the tailnet" does not mean "the service answers" — test the actual port with an actual request.
-- Ping/ICMP proving nothing is normal in proxied setups; a successful TCP request is the only real test.
-- Keep one canonical address per machine (IP or MagicDNS name) and stick to it.
+[Appleのリモートログイン手順](https://support.apple.com/guide/mac-help/allow-a-remote-computer-to-access-your-mac-mchlp1066/mac)に従い、「システム設定 → 一般 → 共有 → リモートログイン」を開きます。接続を許可するユーザーを限定します。全ディスクアクセスは必要性を確認してから選びます。
 
-### C. Borrow the PC itself
-With SSH (and, where available, GUI automation on the PC), your Muse can operate apps that only exist on that machine, offload heavy batch compute from the shared VM, and use peripherals (tablets, local GPUs) that the VM will never have. Heavy jobs still need the completion protocol in guide 05.
+専用の標準ユーザーを使う場合は、そのユーザーが案件フォルダを扱えるようにします。管理者アカウントを既定の作業先にする必要はありません。
 
-If you later keep standing instructions on both the VM and your PC, decide a fixed priority order for resolving conflicts between them before the conflicts happen — do not just concatenate the files.
+### Windows
 
-## Guardrails (non-negotiable)
+[MicrosoftのOpenSSH導入手順](https://learn.microsoft.com/en-us/windows-server/administration/openssh/openssh_install_firstuse)に従います。次の管理者PowerShell操作は対象のWindowsで本人が許可した場合に実行します。
 
-- **Joining is the human's decision.** Adding any device — including the agent VM — to your tailnet is approved by you, and each new destination address may need its own approval. Never treat a pending approval as a failure or retry around it.
-- **Least privilege on the tailnet.** Use ACLs/tags so the agent reaches the machines and ports its work needs, not everything you own by default.
-- **Lock the tailnet if your setup supports it** (e.g., device signing / Tailnet Lock): new devices should need a signature from a device you control.
-- **No public exposure as a shortcut.** If a route "works" only after publishing a service to the internet, stop and redesign it inside the tailnet.
-- **Credentials stay in their vaults.** SSH keys and tokens are never pasted into chat, scripts, or this repository.
-- **Clean up after work, on the PC as on the VM.** Windows, terminals, apps, and browser tabs the agent opened for a task get closed when the task ends — a desktop full of forgotten terminal windows is a real failure mode, paid for in a sluggish machine. Close only what the agent itself opened; anything whose origin is unclear stays untouched.
-- **Write the setup down in TOOLS.md** (generalized form): which PC plays this role, which pattern (A/C) is in use, and how reachability was verified. Future sessions should not have to rediscover it.
+```powershell
+Get-WindowsCapability -Online | Where-Object Name -like 'OpenSSH*'
+# Serverが未導入の場合のみ
+Add-WindowsCapability -Online -Name OpenSSH.Server~~~~0.0.1.0
+# 作られた規則の許可範囲を確認し、必要な送信元へ限定してから起動
+Get-NetFirewallRule -Name OpenSSH-Server-In-TCP | Get-NetFirewallAddressFilter
+Start-Service sshd
+Get-Service sshd
+# 再起動後も使うと決めた場合のみ
+Set-Service -Name sshd -StartupType Automatic
+```
 
-## Minimal first version
+インストールで作られる `OpenSSH-Server-In-TCP` のファイアウォール規則を確認します。アクセス範囲が広ければ、既存の管理経路を壊さないように許可するtailnet側の送信元へ限定します。[鍵の配置](https://learn.microsoft.com/en-us/windows-server/administration/openssh/openssh_keymanagement)は標準ユーザーと管理者で異なります。標準ユーザーは自分の `.ssh/authorized_keys`、管理者は通常 `ProgramData` 配下の専用ファイルとACLが必要です。
 
-1. Install Tailscale on your always-on PC and on the agent VM (using the platform's built-in client where one is provided — do not install a second client alongside it).
-2. Approve the VM's join yourself; confirm status from both sides.
-3. Pick ONE private service on the PC and reach it from the VM (pattern A). Record the verified route.
-4. Stop there. Forwarding traffic through your PC for sites that refuse the VM's network position is an advanced option, outside this guide's scope — if a concrete need ever forces it, scope it to that one host, allowlisted, and stop it after use.
+### Linux
+
+ディストリビューションの公式手順を使います。[Ubuntuの例](https://ubuntu.com/server/docs/how-to/security/openssh-server/)なら `openssh-server` を導入し、設定変更後は `sudo sshd -t` で構文を確認してから反映します。サービス名やsocket activationの有無を調べ、使っているファイアウォールで許可範囲を絞ります。
+
+## 3. ログイン鍵とホスト鍵を分けて確認する
+
+ログイン用の鍵は接続元で作り、**公開鍵だけ**を対象アカウントの `authorized_keys` へ追加します。既存の鍵を上書きせず、この用途の鍵を識別できるようにします。秘密鍵の保管とパスフレーズの扱いは、実行環境の正式な資格情報機能に合わせます。
+
+初回接続では「接続先が本人のPCか」をホスト鍵で確認します。対象PCの信頼できる画面・コンソールで次を実行し、同じアルゴリズムの指紋を接続時の表示と比べます。
+
+```sh
+# macOS/Linuxの接続先
+ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub
+```
+
+```powershell
+# Windowsの接続先
+ssh-keygen -lf "$env:ProgramData\ssh\ssh_host_ed25519_key.pub"
+```
+
+`ssh-keyscan` で取れた鍵は、取得できたことしか証明しません。上の独立した確認を済ませた鍵をknown_hostsへ保存します。鍵が変わった時も、この方法で確認し直します。`StrictHostKeyChecking=no` で通す方法は使いません。
+
+確認済みの値を使うSSH設定の例です。`USER`、`HOST`、鍵・known_hostsの場所を本人の非公開設定で置き換えます。
+
+```sshconfig
+Host work-pc
+    HostName HOST
+    User USER
+    IdentityFile ~/.ssh/agent_work_pc
+    IdentitiesOnly yes
+    StrictHostKeyChecking yes
+    UserKnownHostsFile ~/.ssh/known_hosts_agent
+    ConnectTimeout 10
+```
+
+SSH設定を置いたら、初回だけ本人が接続先のED25519指紋を照合して登録します。上で調べた鍵がこのアルゴリズムの場合の例です。予期しない鍵なら登録せず、対象PCの画面で調べ直します。
+
+```sh
+ssh -o StrictHostKeyChecking=ask -o HostKeyAlgorithms=ssh-ed25519 \
+  -o PreferredAuthentications=publickey work-pc hostname
+```
+
+確認した鍵は、この設定の `UserKnownHostsFile` に保存されます。事前に別の経路で検証した公開ホスト鍵を、対応するHostNameとともにこのファイルへ登録する方法でも構いません。
+
+## 4. VMから読み取って確かめる
+
+```sh
+tailscale status
+tailscale ping HOST
+ssh -o BatchMode=yes work-pc hostname
+```
+
+最後の `hostname` が想定した端末名と一致することを確認します。続いて、本人が指定した案件フォルダで無害な読み取りを1件試します。ネットワーク参加、SSH認証、ファイルへのアクセスを別々に記録します。Webサービスが目的なら、その実際のURLへHTTPリクエストを行います。
+
+つながらない時は、端末の起動状態 → tailnetの同一性と許可 → OSのSSH待受・ファイアウォール → アカウントと鍵 → ファイル権限の順に確認します。秘密鍵や認証ヘッダーをログへ出さないようにします。
+
+## TUNがない実行環境
+
+製品が許可するLinux環境で、通常のネットワークインターフェースを作れない場合には、[userspace networking](https://tailscale.com/docs/concepts/userspace-networking)という選択肢があります。
+
+```sh
+tailscaled --tun=userspace-networking --socks5-server=localhost:1055
+```
+
+これは前面で動き続けるプロセスです。製品が対応する別セッションや監督機能で起動し、別のシェルから `tailscale up` を実行して本人が参加を承認します。クライアントの状態ファイルと再起動後の起動方法も、その環境に合わせます。
+
+これはloopback上のプロキシであり、通常の `ssh` が自動でそこを通るわけではありません。導入先の既存クライアント、起動・保存条件、プロキシ対応を確認します。OpenBSD版 `nc` がある環境では次のProxyCommandをSSH設定の `Host work-pc` 節だけへ追加できます。他のnetcat実装ではオプションが異なります。
+
+```sshconfig
+ProxyCommand nc -X 5 -x 127.0.0.1:1055 %h %p
+```
+
+`localhost` 以外にプロキシを公開する必要はありません。初回のホスト鍵登録もこの経路で行います。通常のpingが通るとは限らないため、この経路でも実際のSSH読み取りまで成功させてから接続済みとします。
+
+## 終了・失効
+
+ヘッドレス環境の参加に[auth key](https://tailscale.com/docs/features/access-control/auth-keys)が必要なら、本人が短い有効期限と必要な権限を選び、秘密情報の入力方法で渡します。キーを失効しても、既に参加した端末が直ちに外れるとは限りません。
+
+利用をやめる時は、対象ノードを管理画面から外し、不要なアクセス規則、ログイン公開鍵、関連する接続を片付けます。別用途のSSHを使っている端末では、サービス全体を止めず、この用途の許可だけを外します。必要に応じて既存セッションも終了し、新しい接続が拒否されることを確かめます。
+
+GUI操作は[操作の道具](advanced/desktop-tools.md)、案件の受け渡しは[GitHub](advanced/github-and-backup.md)へ進みます。
